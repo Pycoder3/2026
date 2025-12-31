@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal New Year 2026</title>
+    <style>
+        /* استيراد الخطوط */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            /* تدرجات الأحمر الملكي فقط */
+            --royal-red-light: #660000;
+            --royal-red-dark: #1a0000;
+            
+            --silver: #e0e0e0; /* الأبيض الفضي بدلاً من الذهبي */
+            --white: #ffffff;
+            --glass: rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            /* خلفية أحمر ملكي غامق جداً وأنيق */
+            background: radial-gradient(circle at center, var(--royal-red-light), var(--royal-red-dark));
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* زخرفة خلفية */
+        .bg-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(var(--silver) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.08;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 50px 35px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .card.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        /* الأيقونة العلوية */
+        .star-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            color: var(--white);
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+            letter-spacing: 6px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            opacity: 0.7;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* حقول الإدخال */
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        input[type="text"]:focus {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: var(--white);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+
+        /* الأزرار */
+        button {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: var(--white);
+            color: var(--royal-red-dark);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+        }
+
+        /* ستايل الستيكر */
+        .sticker-display {
+            font-size: 6rem;
+            display: inline-block;
+            margin: 15px 0;
+            animation: popIn 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+        }
+
+        .message-text {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            font-weight: 300;
+            color: #f8f8f8;
+        }
+
+        .result-name {
+            font-family: 'Cinzel', serif;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .reset-btn {
+            font-size: 0.8rem; 
+            padding: 12px 25px;
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        /* Animation Keyframes */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.7rem;
+            opacity: 0.4;
+            z-index: 10;
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية النقاط -->
+    <div class="bg-decoration"></div>
+
+    <main>
+        <!-- الصفحة الأولى -->
+        <section id="input-section" class="card">
+            <span class="star-icon">✨</span>
+            <h1>2026</h1>
+            <p class="subtitle">The Royal List</p>
+            
+            <form id="greeting-form">
+                <input type="text" id="username" placeholder="Enter Your Name" autocomplete="off" required>
+                <button type="submit">Reveal Secret</button>
+            </form>
+        </section>
+
+        <!-- الصفحة الثانية -->
+        <section id="result-section" class="card hidden">
+            <span class="result-name" id="display-name">Name</span>
+            
+            <div id="display-sticker" class="sticker-display">💌</div>
+            
+            <p id="display-message" class="message-text">Message content goes here.</p>
+            
+            <button class="reset-btn" id="restart-btn">Check Another Name</button>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Royal Wishes
+    </footer>
+
+    <script>
+        // ==========================================
+        //  قاعدة البيانات (جميع الأسماء والرسائل)
+        // ==========================================
+        const nameDatabase = {
+            "maram": {
+                text: "Girl, I love you so much. I only knew you for almost 2 years and I can say I never thought I would find a great friend like you in that short amount of time. I would love you to come with me to 2026 and to become better together.",
+                sticker: "🌹"
+            },
+            "bouchra": {
+                text: "You are my childhood friend. I've known you for more than 10 years. I still like you because you are not mean and you don't judge. Maybe we both made some mistakes, but I will always love you because you are my childhood.",
+                sticker: "🧸"
+            },
+            "mariam": {
+                text: "Girl, we weren't that close in the past. Maybe for you, I am not a close friend, but you became a real close friend. I love you so much. Also, I don't think that you knew 'bs7 khtra sm3tk wnti daf3i 3lia' which made me feel proud of having a friend like you.",
+                sticker: "💪"
+            },
+            "asrer": {
+                text: "I think I should call you Blanco. '3rftk f3am kan 0', but you and Maram were the best things that happened to me that year.",
+                sticker: "😎"
+            },
+            "lilia": {
+                text: "We don't talk a lot, but at the same time, we do talk. I really think you are one of the best people I've known in my life. Please be with me in 2026.",
+                sticker: "🤍"
+            },
+            "hadjer": {
+                text: "You are the cutest girl I've ever seen and you have the purest heart. Love you a lot.",
+                sticker: "🦋"
+            },
+            "nouryne": {
+                text: "My British friend. 'n3rfk mn bkri bs7 ki r7lti mzdtch chftk', but I need to say one thing: Thank God I met you again because I love you so much and I am so lucky to see this beauty every day.",
+                sticker: "🇬🇧"
+            },
+            "amani": {
+                text: "Amanish, I love you so much.",
+                sticker: "🥰"
+            },
+            "sara": {
+                text: "I don't know what I should talk about: your beauty? your kindness? or your beautiful eyes? 'lah ybark', but I am sure about one thing: you should come with me to 2026 because you are one in a billion.",
+                sticker: "🌟"
+            },
+            "chaimaa": {
+                text: "Zin chaba, I love you and I love your kindness.",
+                sticker: "🌸"
+            },
+            "ali": {
+                text: "Don't think 'ktbt ismk bs7 ida ktbt', you were a real brother early on. Whenever I remember my childhood, I think of when we used to play with Nizar or Mohamed.",
+                sticker: "🤝"
+            },
+            "mohamed": {
+                text: "Hope you are doing well. 'ki ntfkrk ntfkr 3 eme CEM kan 3am chbab'.",
+                sticker: "👋"
+            }
+        };
+        // ==========================================
+
+        const form = document.getElementById('greeting-form');
+        const inputSection = document.getElementById('input-section');
+        const resultSection = document.getElementById('result-section');
+        const usernameInput = document.getElementById('username');
+        const displayName = document.getElementById('display-name');
+        const displayMessage = document.getElementById('display-message');
+        const displaySticker = document.getElementById('display-sticker');
+        const restartBtn = document.getElementById('restart-btn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const rawName = usernameInput.value;
+            const normalizedName = rawName.trim().toLowerCase();
+
+            if (nameDatabase[normalizedName]) {
+                showResult(rawName, nameDatabase[normalizedName]);
+            } else {
+                showResult(rawName, {
+                    text: "Sorry you are not in my 2026 list but it was kind of nice meeting you",
+                    sticker: "🤝"
+                });
+            }
+        });
+
+        function showResult(name, data) {
+            displayName.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+            displayMessage.textContent = data.text;
+            displaySticker.textContent = data.sticker;
+
+            inputSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+        }
+
+        restartBtn.addEventListener('click', function() {
+            resultSection.classList.add('hidden');
+            inputSection.classList.remove('hidden');
+            usernameInput.value = '';
+        });
+    </script>
+</body>
+</html>
